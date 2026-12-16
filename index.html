@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9f7ff"><meta name="description" content="ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ">
+<title>STUDENTCARE 360°</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./icons.css"><script src="./icons.js" defer></script></head>
+<body>
+<nav class="nav"><a class="brand" href="./index.html"><span class="brandmark"><img src="./img/logo.jpg" alt="STUDENTCARE 360°"></span><span>ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ<small>STUDENTCARE 360°</small></span></a><button class="mobile-menu" type="button" aria-label="เปิดเมนู" aria-expanded="false"><span data-icon="menu"></span></button><div class="links"><a class="active" href="./index.html">หน้าหลัก</a><a href="./news.html">ข่าวสาร</a><a href="./about.html">เกี่ยวกับเรา</a><a href="./contact.html">ติดต่อเรา</a><a class="nav-cta" href="./login.html" aria-label="เข้าสู่ระบบ"><span data-icon="login"></span></a></div></nav>
+<header class="hero" id="home"><div class="wrap hero-inner"><div class="hero-copy"><h1>STUDENTCARE 360°<span>ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ</span></h1><p class="lead">Education Digital Care and Assistance System<br>ระบบเชื่อมโยงข้อมูลการมาเรียน ผลสัมฤทธิ์ทางการเรียน พฤติกรรมการส่งงาน และ<br class="wide-break">ความต้องการความช่วยเหลือ เพื่อให้ครูสามารถเข้าใจผู้เรียนเป็นรายบุคคลและช่วยเหลือได้อย่างทันท่วง</p><a class="btn primary hero-button" href="./login.html">เข้าสู่ระบบ <span data-icon="login"></span></a></div></div></header>
+<main><section class="section video-only" id="about"><div class="wrap"><div class="video"><iframe data-video-src="https://drive.google.com/file/d/1XGW0be622UMuq-f8nLfzVjKwrCk6GiM1/preview?autoplay=1&mute=1" title="วิดีโอค่ายเพ(ร)าะครู สร้างคน" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div></section>
+<footer class="footer"><div class="wrap footrow"><div class="footbrand"><img class="footer-logo" src="./img/logo.jpg" alt=""> ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ <small>STUDENTCARE 360° · สโมสรนิสิตคณะศึกษาศาสตร์ มหาวิทยาลัยทักษิณ วิทยาเขตสงขลา</small></div><div class="social"><a href="#contact" aria-label="Facebook"><span data-icon="facebook"></span></a><a href="#contact" aria-label="YouTube"><span data-icon="video"></span></a><a href="#contact" aria-label="ติดต่อ"><span data-icon="mail"></span></a></div><div class="copyright">“Education Digital Care and Assistance System”</div></div></footer>
+<script>
+const nav=document.querySelector('.nav');
+const menuButton=document.querySelector('.mobile-menu');
+menuButton?.addEventListener('click',()=>{const opened=nav.classList.toggle('mobile-open');menuButton.setAttribute('aria-expanded',String(opened));menuButton.setAttribute('aria-label',opened?'ปิดเมนู':'เปิดเมนู')});
+nav?.querySelectorAll('.links a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('mobile-open');menuButton?.setAttribute('aria-expanded','false')}));
+</script>
+<script>
+const campVideo = document.querySelector('.video-only iframe[data-video-src]');
+if (campVideo) {
+  const startCampVideo = () => {
+    campVideo.src = campVideo.dataset.videoSrc;
+    campVideo.removeAttribute('data-video-src');
+  };
+  if ('IntersectionObserver' in window) {
+    const videoObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        startCampVideo();
+        videoObserver.disconnect();
+      }
+    }, { threshold: 0.35 });
+    videoObserver.observe(campVideo);
+  } else {
+    startCampVideo();
+  }
+}
+</script>
+</body></html>

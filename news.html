@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#dceeff">
+  <title>ข่าวสารและประกาศ | ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ</title>
+  <link rel="canonical" href="https://edsmotsu.com/news.html">
+
+  <meta property="og:title" content="ข่าวสารและประกาศ | ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ">
+  <meta property="og:image" content="https://edsmotsu.com/img/union-logo-crop.png">
+  <meta property="og:description" content="ติดตามข่าวสาร ประกาศ ทุนการศึกษา และกิจกรรมล่าสุดจาก ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="section-page.css"><link rel="stylesheet" href="icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+  <link rel="icon" type="image/png" href="img/golo.png">
+  <link rel="stylesheet" href="scroll-reveal.css">
+  <script src="./demo-data.js"></script><script src="./icons.js" defer></script><script src="./news.js" defer></script>
+</head>
+<body data-page="news" class="news-page">
+  <nav class="nav"><a class="brand" href="./index.html">
+    <span class="brandmark"><img src="./img/logo.jpg" alt="โลโก้ค่ายเพราะครู สร้างคน"></span>
+    <span>ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ<small>STUDENTCARE 360°</small></span></a>
+    <button class="mobile-menu" type="button" aria-label="เปิดเมนู" aria-expanded="false"><span data-icon="menu"></span></button>
+    <div class="links"><a href="./index.html">หน้าหลัก</a><a class="active" href="./news.html" aria-current="page">ข่าวสาร</a><a href="./about.html">เกี่ยวกับเรา</a><a href="./contact.html">ติดต่อเรา</a><a class="nav-cta" href="./login.html" aria-label="เข้าสู่ระบบ"><span data-icon="login"></span></a></div>
+  </nav>
+  <main class="news-main page-wrap">
+    <div id="demoDataNotice" class="demo-data-notice" hidden>โหมดตัวอย่าง · ข้อมูลนี้บันทึกเฉพาะใน browser เครื่องนี้</div>
+    <section class="page-hero news-hero" aria-labelledby="newsTitle"><div class="header-slideshow" data-header-slideshow aria-hidden="true"></div><span class="news-hero-icon" data-icon="announcement"></span><div class="news-hero-copy"><p>ข่าวสารและประกาศ</p><h1 id="newsTitle">ข่าวสาร</h1><p class="intro">ติดตามข่าวสาร กิจกรรม และประกาศสำคัญ<br>จากระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ STUDENTCARE 360°</p></div></section>
+    <div class="news-layout">
+      <aside class="news-sidebar" aria-label="หมวดหมู่ข่าวสาร"><h2><span data-icon="classroom"></span> หมวดหมู่ข่าวสาร</h2><nav id="newsCategories" class="news-categories"><div class="page-empty">กำลังโหลดหมวดหมู่…</div></nav></aside>
+      <section class="news-results" aria-label="รายการข่าวสาร">
+        <div class="news-toolbar"><form id="newsSearchForm" class="news-search"><span data-icon="search"></span><input id="newsSearch" type="search" placeholder="ค้นหาข่าวสาร…" aria-label="ค้นหาข่าวสาร"><button type="submit">ค้นหา</button></form><label class="news-sort"><span data-icon="filter"></span><span class="sr-only">เรียงตาม</span><select id="newsSort" aria-label="เรียงข่าวสาร"><option value="latest">เรียงตาม : ล่าสุด</option><option value="oldest">เรียงตาม : เก่าสุด</option><option value="title">เรียงตาม : ชื่อเรื่อง</option></select></label></div>
+        <div id="newsFeatured" class="news-featured-wrap"><div class="page-empty">กำลังโหลดข่าวสาร…</div></div>
+        <div id="pageItems" class="news-card-grid"><div class="page-empty">กำลังโหลดข่าวสาร…</div></div>
+        <nav id="newsPagination" class="news-pagination" aria-label="แบ่งหน้าข่าวสาร"></nav>
+      </section>
+    </div>
+  </main>
+  <dialog id="newsDetail" class="page-dialog news-detail-dialog"><button type="button" id="closeNewsDetail" aria-label="ปิด"><span data-icon="close"></span></button><div id="newsDetailBody"></div></dialog>
+  <footer class="footer"><div class="wrap footrow"><div class="footbrand"><img class="footer-logo" src="./img/logo.jpg" alt=""> ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ <small>STUDENTCARE 360° · สโมสรนิสิตคณะศึกษาศาสตร์ มหาวิทยาลัยทักษิณ วิทยาเขตสงขลา</small></div><div class="social"><a href="#contact" aria-label="Facebook"><span data-icon="facebook"></span></a><a href="#contact" aria-label="YouTube"><span data-icon="video"></span></a><a href="#contact" aria-label="ติดต่อ"><span data-icon="mail"></span></a></div><div class="copyright">“Education Digital Care and Assistance System”</div></div></footer>
+  <script>
+    const nav = document.querySelector('.nav');
+    const menuButton = document.querySelector('.mobile-menu');
+    menuButton?.addEventListener('click', () => {
+      const opened = nav.classList.toggle('mobile-open');
+      menuButton.setAttribute('aria-expanded', String(opened));
+      menuButton.setAttribute('aria-label', opened ? 'ปิดเมนู' : 'เปิดเมนู');
+    });
+    nav?.querySelectorAll('.links a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('mobile-open');
+      menuButton?.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>

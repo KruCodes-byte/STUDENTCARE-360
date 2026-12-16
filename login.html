@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9f7ff">
+  <title>เข้าสู่ระบบ | STUDENTCARE 360°</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./login.css">
+  <link rel="stylesheet" href="./icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./icons.js" defer></script>
+  <script src="./login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <a class="login-home" href="./index.html" aria-label="กลับหน้าหลัก"><span data-icon="arrowLeft"></span> กลับหน้าหลัก</a>
+    <section class="login-card" aria-labelledby="loginTitle">
+      <a class="login-brand" href="./index.html">
+        <img src="./img/logo.jpg" alt="">
+        <span>STUDENTCARE <b>360°</b><small>ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ</small></span>
+      </a>
+      <div class="login-heading">
+        <p class="login-eyebrow">ยินดีต้อนรับ</p>
+        <h1 id="loginTitle">เข้าสู่ระบบ</h1>
+        <p>เลือกประเภทผู้ใช้งาน แล้วเข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่าน</p>
+      </div>
+
+      <div class="role-picker" role="group" aria-label="เลือกประเภทผู้ใช้งาน">
+        <button class="role-option" type="button" data-role="teacher" aria-pressed="false"><span data-icon="profile"></span> ครู</button>
+        <button class="role-option" type="button" data-role="student" aria-pressed="false"><span data-icon="study"></span> นักเรียน</button>
+        <button class="role-option" type="button" data-role="parent" aria-pressed="false"><span data-icon="userGroup"></span> ผู้ปกครอง</button>
+      </div>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <label for="username">ชื่อผู้ใช้</label>
+        <input id="username" name="username" type="text" autocomplete="username" placeholder="กรอกชื่อผู้ใช้" autocapitalize="none" required>
+        <label for="password">รหัสผ่าน</label>
+        <div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required><button id="togglePassword" type="button" aria-label="แสดงรหัสผ่าน">แสดง</button></div>
+        <p id="loginMessage" class="login-message" role="status" aria-live="polite"></p>
+        <button id="loginSubmit" class="login-submit" type="submit">เข้าสู่ระบบ</button>
+      </form>
+      <p class="login-help">หากลืมรหัสผ่าน โปรดติดต่อผู้ดูแลระบบของสถานศึกษา</p>
+      <a class="login-demo-link" href="./admin.html?demo=1">เปิดโหมดตัวอย่างสำหรับผู้ดูแล</a>
+      <a class="login-demo-link" href="./student.html?demo=1">ดูตัวอย่างหน้านักเรียน</a>
+      <a class="login-demo-link" href="./parent.html?demo=1">ดูตัวอย่างหน้าผู้ปกครอง</a>
+      <a class="login-demo-link" href="./teacher.html?demo=1">ดูตัวอย่างหน้าครู</a>
+    </section>
+    <p class="login-copyright">STUDENTCARE 360° · Education Digital Care and Assistance System</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9f7ff">
+  <title>จัดการระบบ | STUDENTCARE 360°</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./dashboard.css"><link rel="stylesheet" href="./admin-management.css"><link rel="stylesheet" href="./icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./demo-data.js"></script><script src="./icons.js" defer></script><script src="./admin.js" defer></script>
+</head>
+<body class="dashboard-page" data-required-role="admin">
+  <main class="dashboard-shell admin-shell">
+    <section class="dashboard-card admin-card">
+      <header class="dashboard-top"><a class="dashboard-brand" href="./index.html"><img src="./img/logo.jpg" alt=""><span>STUDENTCARE 360°<small>ระบบดิจิทัลดูแลและติดตามผู้เรียนรอบด้านทุกมิติ</small></span></a><button class="dashboard-signout" type="button" id="adminSignOut">ออกจากระบบ</button></header>
+      <div class="dashboard-heading"><p>พื้นที่สำหรับผู้ดูแลระบบ</p><h1>จัดการระบบ</h1><span>จัดการข่าวสารและบัญชีของครู นักเรียน และผู้ปกครอง</span></div>
+      <p id="adminStatus" class="admin-status" role="status">กำลังตรวจสอบสิทธิ์…</p>
+      <div id="adminDemoBanner" class="demo-data-notice" hidden>โหมดตัวอย่าง · การเปลี่ยนแปลงบันทึกเฉพาะใน browser เครื่องนี้ ไม่ได้ส่งไป Supabase <a href="./news.html?demo=1">ดูหน้าเว็บข่าว</a><button type="button" id="resetDemoData">คืนค่าข้อมูลตัวอย่าง</button></div>
+      <nav class="admin-tabs" aria-label="เมนูจัดการ"><button type="button" data-tab="news" aria-selected="true">จัดการข่าวสาร</button><button type="button" data-tab="accounts" aria-selected="false">จัดการบัญชีผู้ใช้</button></nav>
+
+      <section class="admin-panel" data-panel="news">
+        <div class="admin-section-heading"><div><h2>ข่าวสารและประกาศ</h2><p>เพิ่มข่าว แก้ไขรายละเอียด เผยแพร่ หรือถอนข่าวออก</p></div><span class="admin-count" id="newsCount">0 รายการ</span></div>
+        <form id="newsForm" class="admin-form admin-news-form">
+          <input type="hidden" id="articleId">
+          <label>หัวข้อข่าว<input id="articleTitle" maxlength="180" required></label>
+          <label>หมวดหมู่<input id="articleCategory" maxlength="60" placeholder="เช่น ประกาศ, กิจกรรม" required></label>
+          <label class="admin-wide">ข้อความสรุป<textarea id="articleSummary" rows="2" maxlength="500"></textarea></label>
+          <label class="admin-wide">เนื้อหาข่าว<textarea id="articleContent" rows="6" required></textarea></label>
+          <label class="admin-wide">ลิงก์รูปภาพ (ถ้ามี)<input id="articleImage" type="url" placeholder="https://..."></label>
+          <label class="admin-checkbox"><input id="articlePublished" type="checkbox"> เผยแพร่บนหน้าข่าวสาร</label>
+          <div class="admin-form-actions admin-wide"><button id="saveArticle" class="admin-primary" type="submit">เพิ่มข่าว</button><button id="cancelArticleEdit" class="admin-secondary" type="button" hidden>ยกเลิกแก้ไข</button><span id="newsFormMessage" class="admin-form-message" role="status"></span></div>
+        </form>
+        <div id="adminNewsList" class="admin-record-list"><p class="admin-empty">กำลังโหลดข่าวสาร…</p></div>
+      </section>
+
+      <section class="admin-panel" data-panel="accounts" hidden>
+        <div class="admin-section-heading"><div><h2>บัญชีผู้ใช้</h2><p>สร้างบัญชี username/password หรือยกเลิกบัญชีครู นักเรียน และผู้ปกครอง</p></div><span class="admin-count" id="accountCount">0 บัญชี</span></div>
+        <form id="accountForm" class="admin-form admin-account-form">
+          <label>ชื่อผู้ใช้<input id="accountUsername" minlength="3" maxlength="40" pattern="[A-Za-z0-9._-]+" autocomplete="off" required><small>ใช้ตัวอักษรอังกฤษ ตัวเลข จุด ขีดล่าง หรือขีดกลาง</small></label>
+          <label>ชื่อที่แสดง<input id="accountName" maxlength="100" required></label>
+          <label>ประเภทบัญชี<select id="accountRole" required><option value="student">นักเรียน</option><option value="parent">ผู้ปกครอง</option><option value="teacher">ครู</option></select></label>
+          <label>รหัสผ่านเริ่มต้น<input id="accountPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required><small>อย่างน้อย 8 ตัวอักษร</small><small id="demoPasswordNote" hidden>ตัวอย่างนี้ไม่บันทึกรหัสผ่าน ใช้แสดงขั้นตอนเท่านั้น</small></label>
+          <div class="admin-form-actions admin-wide"><button id="createAccount" class="admin-primary" type="submit">เพิ่มบัญชี</button><span id="accountFormMessage" class="admin-form-message" role="status"></span></div>
+        </form>
+        <div id="adminAccountList" class="admin-record-list"><p class="admin-empty">กำลังโหลดบัญชี…</p></div>
+      </section>
+      <p class="dashboard-note">การจัดการบัญชีจะเปลี่ยนแปลง Supabase Auth ทันที ส่วนข่าวที่เผยแพร่จะปรากฏบนหน้าข่าวสาร</p>
+    </section>
+  </main>
+</body>
+</html>
